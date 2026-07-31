@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>shipandcare — Independent Sprints & Subscription</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="I can build highly scalable custom software. I take on independent sprints and offer an ongoing subscription to keep what's shipped maintained." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --paper: #f1ece0; --paper-raised: #e8e1d2; --ink: #1f3a52; --ink-strong: #14263a;
+    --rule: #1f3a5233; --rule-strong: #1f3a5266; --accent: #b5502e; --accent-deep: #8a3b22; --muted: #5c7185;
+    --mono: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Palatino", "Georgia", serif;
+    --display: "Optima", "Candara", "Futura", "Century Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #14263a; --paper-raised: #182d44; --ink: #dce6ec; --ink-strong: #f1ece0; --rule: #dce6ec2e; --rule-strong: #dce6ec55; --accent: #d97a52; --accent-deep: #f0906a; --muted: #93a6b8; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  body { font-family: var(--serif); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .sheet { max-width: 960px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  header.site-header { max-width: 960px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); border-bottom: 2px solid var(--ink-strong); }
+  .wordmark-link { text-decoration: none; }
+  .wordmark { font-family: var(--display); font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-strong); }
+  .wordmark .dot { color: var(--accent); }
+
+  .hero { padding: clamp(56px, 10vw, 100px) 0 clamp(24px, 5vw, 48px); animation: rise 700ms ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .plate-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6vw, 58px); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 22px; color: var(--ink-strong); text-wrap: balance; max-width: 16ch; }
+  .hero h1 .dot { color: var(--accent); }
+  .hero p.lede { max-width: 56ch; font-size: 18px; color: var(--ink); }
+  .hero p.lede + p.lede { margin-top: 12px; }
+
+  .plate { padding: clamp(36px, 6vw, 60px) 0; border-top: 1px solid var(--rule); }
+  .plate-mono-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 24px; }
+
+  .box-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .box-grid { grid-template-columns: 1fr; } }
+  .box { border: 1px solid var(--rule-strong); background: var(--paper-raised); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .box .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .box h3 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; color: var(--ink-strong); }
+  .box p.desc { color: var(--ink); font-size: 14px; line-height: 1.6; margin: 0; }
+  .box ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .box li { display: flex; gap: 8px; color: var(--ink); font-size: 14px; align-items: flex-start; }
+  .box li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
+  .step { border: 1px solid var(--rule-strong); background: var(--paper-raised); padding: 20px; }
+  .step .num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.05em; }
+  .step h4 { font-family: var(--display); font-weight: 400; font-size: 18px; margin: 8px 0 4px; color: var(--ink-strong); }
+  .step p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
+  .repeat-note { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+  .cta-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; color: var(--ink-strong); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+  .cta-link:hover { color: var(--accent-deep); }
+
+  footer { border-top: 2px solid var(--ink-strong); max-width: 960px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px) 32px; }
+  .colophon { font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark-link" href="index.html"><span class="wordmark">shipandcare<span class="dot">.</span></span></a>
+</header>
+
+<main class="sheet">
+  <section class="hero">
+    <p class="plate-label">Available for work</p>
+    <h1>shipandcare<span class="dot">.</span></h1>
+    <p class="lede">I can build highly scalable custom software. I am capable of navigating through polyglot and complex distributed systems.</p>
+    <p class="lede">I take on independent sprints. In one sprint, I understand what you&rsquo;re building, finalize requirements, and ship working software and get paid. Once it&rsquo;s live, I offer an ongoing subscription to keep it maintained, and you can book another sprint anytime you want more features.</p>
+  </section>
+
+  <section class="plate">
+    <div class="box-grid">
+      <div class="box">
+        <span class="tag">01 — One-time</span>
+        <h3>The Sprint</h3>
+        <p class="desc">A fixed two-week cycle from kickoff to shipped software.</p>
+        <ul>
+          <li>Understand &amp; finalize requirements</li>
+          <li>Ship working, production-ready software</li>
+          <li>Paid once per sprint</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tag">02 — Ongoing</span>
+        <h3>The Subscription</h3>
+        <p class="desc">Keep what&rsquo;s shipped running — securely, reliably, and up to date.</p>
+        <ul>
+          <li>Bug fixes &amp; security patches</li>
+          <li>Dependency &amp; infra upgrades</li>
+          <li>Uptime &amp; performance monitoring</li>
+          <li>Priority turnaround when something breaks</li>
+          <li>Book another sprint anytime for more features</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate">
+    <p class="plate-mono-label">One sprint, start to finish</p>
+    <div class="steps-grid">
+      <div class="step">
+        <span class="num">01</span>
+        <h4>Understand</h4>
+        <p>What you&rsquo;re building, and why</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h4>Finalize</h4>
+        <p>Requirements locked in</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h4>Ship</h4>
+        <p>Working software, live</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h4>Get paid</h4>
+        <p>Minimum ticket size: $1000 per sprint</p>
+      </div>
+    </div>
+    <div class="repeat-note">↻ Repeat anytime if you want more features</div>
+  </section>
+
+  <section class="plate">
+    <a class="cta-link" href="mailto:siddharth@kale.page?subject=Discovery%20Call">Book a discovery call — find out how many sprints you&rsquo;ll need →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="colophon">
+    <span>© <span id="year"></span> Siddharth Kale</span>
+    <span>shipandcare</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
